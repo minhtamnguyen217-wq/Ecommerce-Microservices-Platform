@@ -1,0 +1,28 @@
+# Script để sửa lỗi push GitHub do node_modules quá lớn
+# Chạy script này trong Git Bash (MINGW64), không phải PowerShell
+
+Write-Host "================================================"
+Write-Host "Script để sửa lỗi push GitHub"
+Write-Host "================================================"
+Write-Host ""
+Write-Host "Hãy chạy các lệnh sau trong Git Bash (MINGW64):"
+Write-Host ""
+Write-Host "1. Xóa node_modules khỏi git tracking:"
+Write-Host "   git rm -r --cached frontend/node_modules"
+Write-Host ""
+Write-Host "2. Commit thay đổi:"
+Write-Host "   git add .gitignore"
+Write-Host "   git commit -m 'Remove node_modules and update .gitignore'"
+Write-Host ""
+Write-Host "3. Push lại:"
+Write-Host "   git push -u origin main"
+Write-Host ""
+Write-Host "================================================"
+Write-Host "LƯU Ý: Nếu vẫn còn lỗi, các file lớn có thể đã"
+Write-Host "nằm trong các commit trước đó. Khi đó cần:"
+Write-Host ""
+Write-Host "   git filter-branch --tree-filter 'rm -rf frontend/node_modules' HEAD"
+Write-Host "   git push -u origin main --force"
+Write-Host ""
+Write-Host "================================================"
+
